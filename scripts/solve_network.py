@@ -902,11 +902,11 @@ def add_TES_energy_to_power_ratio_constraints(n: pypsa.Network) -> None:
         If the TES storage and charger indices do not align.
     """
     indices_charger_p_nom_extendable = n.links.index[
-        n.links.index.str.contains("water tanks charger|water pits charger")
+        n.links.index.astype(str).str.contains("water tanks charger|water pits charger")
         & n.links.p_nom_extendable
     ]
     indices_stores_e_nom_extendable = n.stores.index[
-        n.stores.index.str.contains("water tanks|water pits")
+        n.stores.index.astype(str).str.contains("water tanks|water pits")
         & n.stores.e_nom_extendable
     ]
 
@@ -966,13 +966,13 @@ def add_TES_charger_ratio_constraints(n: pypsa.Network) -> None:
         If the charger and discharger indices do not align.
     """
     indices_charger_p_nom_extendable = n.links.index[
-        n.links.index.str.contains(
+        n.links.index.astype(str).str.contains(
             "water tanks charger|water pits charger|aquifer thermal energy storage charger"
         )
         & n.links.p_nom_extendable
     ]
     indices_discharger_p_nom_extendable = n.links.index[
-        n.links.index.str.contains(
+        n.links.index.astype(str).str.contains(
             "water tanks discharger|water pits discharger|aquifer thermal energy storage discharger"
         )
         & n.links.p_nom_extendable
